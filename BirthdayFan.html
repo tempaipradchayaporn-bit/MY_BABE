@@ -1,0 +1,1136 @@
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday to You 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      overflow: hidden;
+      font-family: 'Mali', cursive, sans-serif;
+      background: radial-gradient(circle at center, #2e1d24 0%, #12090d 100%);
+      color: #fff5f7;
+      user-select: none;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* ระบบจัดการแต่ละหน้า (Pages) */
+    .page {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      z-index: 10;
+    }
+    .page.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* =========================================================
+       สไตล์ทรงขอบการ์ดอวยพร
+       ========================================================= */
+    .paper-card-outer {
+      position: relative;
+      max-width: 560px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 30px;
+      background: linear-gradient(145deg, #fff7fa 0%, #ffc6d6 55%, #ffa8c0 100%);
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.62),
+        0 0 40px rgba(255, 166, 188, 0.45);
+    }
+
+    .paper-card-inner {
+      position: relative;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(255, 182, 193, 0.22) 0 18px, transparent 19px),
+        radial-gradient(circle at 86% 16%, rgba(255, 143, 163, 0.16) 0 14px, transparent 15px),
+        radial-gradient(circle at 84% 88%, rgba(255, 182, 193, 0.22) 0 20px, transparent 21px),
+        linear-gradient(175deg, #fffcfd 0%, #fff0f4 58%, #ffe2ea 100%);
+      color: #4a212a;
+      padding: 36px 34px 30px;
+      border-radius: 22px;
+      text-align: center;
+      border: 2px dashed rgba(201, 59, 91, 0.36);
+      outline: 4px solid rgba(255, 255, 255, 0.78);
+      outline-offset: -7px;
+    }
+
+    .paper-card-inner::before,
+    .paper-card-inner::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      background: #ffd9e3;
+      border: 2px solid rgba(201, 59, 91, 0.25);
+      border-radius: 50%;
+      transform: translateY(-50%);
+    }
+    .paper-card-inner::before {
+      left: -10px;
+    }
+    .paper-card-inner::after {
+      right: -10px;
+    }
+
+    .card-badge {
+      display: inline-block;
+      background: #ffe3ec;
+      color: #c93b5b;
+      border: 1px solid rgba(201, 59, 91, 0.28);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 4px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .paper-card-inner .emoji-top {
+      font-size: 3.1rem;
+      margin-bottom: 10px;
+      display: block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .paper-card-inner h1,
+    .paper-card-inner h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      color: #c93b5b;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .card-divider {
+      width: 90px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #e58ea3, transparent);
+      margin: 0 auto 16px;
+    }
+
+    .paper-card-inner p {
+      font-size: clamp(0.98rem, 1.45vw, 1.1rem);
+      line-height: 1.85;
+      color: #5c333c;
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+
+    .card-sign {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #b83250;
+      opacity: 0.9;
+    }
+
+    /* การ์ดหน้า 1 */
+    .page1-card-outer {
+      max-width: 570px;
+    }
+    .page1-card-inner {
+      padding: 28px 28px 24px;
+    }
+    .page1-card-inner .emoji-top {
+      font-size: 2.7rem;
+      margin-bottom: 8px;
+    }
+    .page1-card-inner h1 {
+      margin-bottom: 8px;
+    }
+    .page1-card-inner > p {
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+
+    /* กล่องนับถอยหลังสู่เที่ยงคืนหน้า 1 */
+    .countdown-box {
+      margin-bottom: 20px;
+      padding: 20px 16px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255, 214, 224, 0.5), rgba(255, 179, 193, 0.28));
+      border: 1.5px dashed rgba(201, 59, 91, 0.34);
+    }
+    .cd-kicker {
+      font-size: clamp(1.05rem, 2.2vw, 1.28rem);
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: #b83250;
+      margin-bottom: 8px;
+    }
+    .cd-heading {
+      font-size: clamp(1.45rem, 2.8vw, 1.85rem) !important;
+      color: #4a212a !important;
+      margin-bottom: 16px !important;
+      line-height: 1.35 !important;
+    }
+    .cd-time-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(66px, 1fr));
+      gap: 12px;
+      max-width: 350px;
+      margin: 0 auto;
+    }
+    .cd-unit {
+      background: #4a1c28;
+      color: #fff5f7;
+      border-radius: 16px;
+      padding: 11px 6px;
+      box-shadow: 0 6px 14px rgba(74, 28, 40, 0.22);
+    }
+    .cd-unit span {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+    .cd-unit small {
+      font-size: 0.76rem;
+      color: #ffd6e0;
+    }
+    .cd-test-btn {
+      margin-top: 12px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 400;
+      background: transparent;
+      color: rgba(92, 51, 60, 0.58);
+      box-shadow: none;
+      text-decoration: underline;
+    }
+    .cd-test-btn:hover {
+      color: #c93b5b;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* ปุ่มกดทั่วไป */
+    button {
+      font-family: 'Mali', cursive, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(201, 59, 91, 0.25);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff8fa3 0%, #ffb3c1 100%);
+      color: #4a1522;
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 25px rgba(255, 143, 163, 0.5);
+    }
+    button:disabled,
+    .gift-locked {
+      opacity: 0.45 !important;
+      cursor: not-allowed !important;
+      pointer-events: none;
+      transform: none !important;
+    }
+
+    /* ปุ่มเปิดของขวัญหน้า 1 */
+    .btn-open-gift {
+      font-size: 1.25rem;
+      padding: 15px 40px;
+      border-radius: 60px;
+      border: 4px solid #fff0f3;
+      box-shadow: 0 10px 28px rgba(255, 117, 143, 0.45), 0 0 0 3px rgba(255, 143, 163, 0.35);
+      letter-spacing: 0.5px;
+    }
+    .btn-open-gift:hover:not(:disabled) {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 14px 34px rgba(255, 117, 143, 0.6), 0 0 0 4px rgba(255, 143, 163, 0.5);
+    }
+
+    /* หน้า 2: พื้นที่แสดงผล 3D */
+    #page-2 {
+      padding: 0;
+      justify-content: space-between;
+    }
+    #canvas-container {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .cake-header {
+      position: relative;
+      z-index: 5;
+      margin-top: 4.5vh;
+      text-align: center;
+      pointer-events: none;
+      padding: 0 20px;
+    }
+    .cake-header h2 {
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      color: #ffe4e8;
+      text-shadow: 0 0 20px rgba(255, 182, 193, 0.6);
+      margin-bottom: 6px;
+    }
+    .cake-header p {
+      font-size: 1.25rem;
+      color: #e8c5cc;
+    }
+
+    .cake-controls {
+      position: relative;
+      z-index: 5;
+      margin-bottom: 5vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-subtle {
+      font-size: 0.9rem;
+      padding: 10px 22px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffd6e0;
+      border: 1px solid rgba(255, 214, 224, 0.3);
+      backdrop-filter: blur(6px);
+      box-shadow: none;
+    }
+    .btn-subtle:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* ป๊อปอัพการ์ดอวยพรหลังเทียนดับ */
+    .wish-popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 7, 11, 0.45);
+      backdrop-filter: blur(5px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s ease;
+      padding: 24px;
+    }
+    .wish-popup.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .wish-popup-outer {
+      max-width: 610px;
+      transform: translateY(25px) scale(0.95);
+      transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .wish-popup.show .wish-popup-outer {
+      transform: translateY(0) scale(1);
+    }
+    .wish-popup-outer .paper-card-inner {
+      padding: 38px 34px 32px;
+    }
+
+    .btn-next-page {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      padding: 13px 30px;
+      min-width: 84px;
+    }
+    .btn-next-page .arrow-icon {
+      display: inline-block;
+      font-size: 1.35rem;
+      line-height: 1;
+      transition: transform 0.25s ease;
+    }
+    .btn-next-page:hover .arrow-icon {
+      transform: translateX(5px);
+    }
+
+    /* ปุ่มเปิด-ปิดเสียงเพลงมุมขวาบน */
+    .music-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 100;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffe4e8;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      display: none;
+    }
+
+    /* =========================================================
+       หน้าสุดท้าย: ซองจดหมายสีชมพูลายดอกไม้ -> ดึงออกมาเป็นการ์ดใหญ่ขึ้น + ปุ่มปิดการ์ด
+       ========================================================= */
+    #page-4 {
+      background: rgba(15, 7, 11, 0.22);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      pointer-events: none;
+      z-index: 80;
+    }
+    #page-4.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .envelope-stage {
+      width: 100%;
+      max-width: 650px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .envelope-closed-view {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 90px;
+    }
+    .envelope-stage.is-open .envelope-closed-view {
+      display: none;
+    }
+
+    .floral-envelope-shell {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      height: 240px;
+      cursor: pointer;
+    }
+
+    .envelope-top-flap {
+      position: absolute;
+      top: -92px;
+      left: 6px;
+      right: 6px;
+      height: 112px;
+      border-radius: 18px 18px 0 0;
+      background-color: #fff7fa;
+      background-image:
+        radial-gradient(circle at 22% 45%, rgba(255, 143, 163, 0.48) 0 11px, transparent 12px),
+        radial-gradient(circle at 28% 38%, rgba(255, 179, 193, 0.48) 0 10px, transparent 11px),
+        radial-gradient(circle at 75% 44%, rgba(255, 143, 163, 0.44) 0 12px, transparent 13px),
+        radial-gradient(circle at 52% 32%, rgba(244, 143, 177, 0.35) 0 9px, transparent 10px),
+        linear-gradient(135deg, rgba(167, 201, 162, 0.28) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(167, 201, 162, 0.28) 25%, transparent 25%);
+      background-size: 110px 110px;
+      border: 2px solid #ffc8d8;
+      border-bottom: none;
+      z-index: 1;
+    }
+
+    .floral-envelope-front {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 22px;
+      background:
+        linear-gradient(28deg, #ff9ebb 0 50.5%, transparent 50.8%) left bottom / 52% 65% no-repeat,
+        linear-gradient(-28deg, #ffacc7 0 50.5%, transparent 50.8%) right bottom / 52% 65% no-repeat,
+        linear-gradient(180deg, #ffd4e1 0%, #ffb5cb 100%);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.58),
+        0 0 32px rgba(255, 166, 188, 0.35);
+      z-index: 3;
+    }
+
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      transform: translate(-50%, -50%);
+      width: 62px;
+      height: 62px;
+      padding: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff4ea 0%, #ead2be 70%, #d4b298 100%);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 6px 14px rgba(74, 28, 40, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: #9e475a;
+      cursor: pointer;
+      transition: transform 0.35s ease;
+    }
+    .wax-seal:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .pulled-card-full {
+      display: none;
+      width: 100%;
+      max-width: 635px;
+      flex-direction: column;
+      align-items: center;
+      animation: cardSlideUpOut 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .envelope-stage.is-open .pulled-card-full {
+      display: flex;
+    }
+
+    @keyframes cardSlideUpOut {
+      0% {
+        opacity: 0;
+        transform: translateY(70px) scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .pulled-card-full .paper-card-outer {
+      max-width: 635px;
+      padding: 14px;
+    }
+
+    .final-card-inner {
+      padding: 40px 38px 34px;
+    }
+    .final-card-inner .emoji-top {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    .final-card-inner h1 {
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      margin-bottom: 14px;
+    }
+    .final-card-inner p {
+      font-size: clamp(1.06rem, 1.6vw, 1.22rem);
+      line-height: 1.9;
+      margin-bottom: 16px;
+    }
+
+    .btn-close-final-card {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 1rem;
+      background: #ffe3ec;
+      color: #c93b5b;
+      border: 1.5px solid rgba(201, 59, 91, 0.32);
+      box-shadow: 0 4px 12px rgba(201, 59, 91, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+    .btn-close-final-card:hover {
+      background: #ffc6d6;
+      transform: scale(1.08);
+    }
+
+    .final-card-actions {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+    }
+    .btn-close-card-pill {
+      padding: 9px 24px;
+      font-size: 0.92rem;
+      background: linear-gradient(135deg, #fff5f8 0%, #ffe0e9 100%);
+      color: #b83250;
+      border: 1.5px solid rgba(255, 179, 193, 0.85);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+    .btn-close-card-pill:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       [จุดที่ 1] ไฟล์เพลงในโฟลเดอร์ mu/musictt.mp3
+       ========================================================= -->
+  <audio id="bg-music" autoplay loop>
+    <source src="mu/musictt.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-toggle" id="music-toggle">🔊 เพลง: เปิดอยู่</button>
+
+  <!-- =========================================================
+       [หน้า 1] การ์ดเปิดกล่อง / นับถอยหลังสู่เที่ยงคืน 7 ธันวาคม 2026
+       ========================================================= -->
+  <section class="page active" id="page-1">
+    <div class="paper-card-outer page1-card-outer">
+      <div class="paper-card-inner page1-card-inner">
+        <span class="card-badge">SPECIAL GIFT CARD</span>
+        <span class="emoji-top">💖</span>
+        <h1>ถึง....คนสำคัญ</h1>
+        <p>วันนี้เป็นวันพิเศษของคนสำคัญที่สุดของหนู✨</p>
+
+        <div id="midnight-countdown" class="countdown-box">
+          <div class="cd-kicker">7 DECEMBER 2026</div>
+          <h2 class="cd-heading">นับถอยหลังสู่วันเกิดคนเก่ง</h2>
+
+          <div class="cd-time-row">
+            <div class="cd-unit">
+              <span id="cd-hrs">00</span>
+              <small>ชั่วโมง</small>
+            </div>
+            <div class="cd-unit">
+              <span id="cd-mins">00</span>
+              <small>นาที</small>
+            </div>
+            <div class="cd-unit">
+              <span id="cd-secs">00</span>
+              <small>วินาที</small>
+            </div>
+          </div>
+
+          <button type="button" id="cd-preview-unlock" class="cd-test-btn">
+            (โหมดทดสอบ: ปลดล็อกปุ่มชั่วคราว)
+          </button>
+        </div>
+
+        <button class="btn-primary btn-open-gift gift-locked" id="btn-to-page-2" disabled>เปิดของขวัญ</button>
+        <div class="card-sign">LOVE LOVE YOU Naa 🌷</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       [หน้า 2] หน้าเค้กวันเกิด 3D (เปลี่ยนชื่อแฟนตรงนี้)
+       ========================================================= -->
+  <section class="page" id="page-2">
+    <div class="cake-header">
+      <h2>HAPPY BIRTHDAY NAA BABE 🎂</h2>
+      <p id="loading-text">กำลังจัดเตรียมเค้กให้คนพิเศษ...</p>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <div class="cake-controls">
+      <button class="btn-subtle" id="quick-extinguish-btn">✨ เป่าเทียน</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       [ป๊อปอัพการ์ดอวยพร] เด้งขึ้นมาอัตโนมัติเมื่อเทียนดับ
+       ========================================================= -->
+  <div class="wish-popup" id="wish-popup">
+    <div class="paper-card-outer wish-popup-outer">
+      <div class="paper-card-inner">
+        <span class="card-badge">BIRTHDAY WISH</span>
+        <h2>สุขสันต์วันเกิดนะคะคนเก่ง ❤️</h2>
+        <div class="card-divider"></div>
+        <p>โตขึ้นอีกปีแล้วนะคะ ขอให้มีความสุขกับทุกสิ่งที่ตั้งใจทำ
+ขอให้สิ่งที่พี่หวังค่อยๆเป็นจริง ยิ้มเยอะๆ ในทุกวัน
+ไม่ว่าจะเหนื่อยหรือเจอเรื่องอะไร 
+ต่อไปนี้พี่ไม่ตัวคนเดียวแน่นอน จะมีหนูคอยอยู่ข้างๆพี่เสมอ 🌷</p>
+        <button type="button" class="btn-primary btn-next-page" id="go-final-wish-btn" aria-label="ถัดไป">
+          <span class="arrow-icon">➔</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       [หน้าสุดท้าย] ซองจดหมายสีชมพูลายดอกไม้ -> ดึงออกมาเป็นการ์ดใหญ่ขึ้น + ปุ่มปิดการ์ด
+       ========================================================= -->
+  <section class="page" id="page-4">
+    <div class="envelope-stage" id="envelope-stage">
+      <div class="envelope-closed-view">
+        <div class="floral-envelope-shell" id="floral-envelope-trigger" title="กดเพื่อดึงการ์ดออกจากซอง">
+          <div class="envelope-top-flap"></div>
+          <div class="floral-envelope-front">
+            <button type="button" class="wax-seal" id="flower-seal-btn" title="กดรูปดอกไม้เพื่อดึงการ์ดออก" aria-label="กดรูปดอกไม้เพื่อดึงการ์ดออก">🌹</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pulled-card-full" id="pulled-letter-card">
+        <div class="paper-card-outer">
+          <div class="paper-card-inner final-card-inner">
+            <button type="button" class="btn-close-final-card" id="close-final-card-top" title="ปิดการ์ด" aria-label="ปิดการ์ด">✕</button>
+            <span class="card-badge">FOR YOU MY DEAR</span>
+            <span class="emoji-top">💖</span>
+            <h1>คำอวยพรสุดท้าย</h1>
+            <div class="card-divider"></div>
+            <p>ไม่ว่าจะผ่านไปกี่วันหรือกี่ปี พี่จะเป็นคนโปรดของหนูเสมอ
+ขอให้เติบโตอย่างมีความสุขในทุกๆก้าวเลยนะคะ
+ขอให้เราทั้งคู่เติบโตไปด้วยกัน รักพี่ที่สุดในโลกเลยน้าา 🌷</p>
+            <div class="card-sign">To the Sweetest Boyfriend ever ✨</div>
+          </div>
+        </div>
+
+        <div class="final-card-actions">
+          <button type="button" class="btn-close-card-pill" id="close-final-card-btn">
+            ✕ ปิดการ์ด
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ไลบรารี Three.js, OrbitControls, GLTFLoader และ Confetti -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    // =========================================================
+    // 1. ระบบเปลี่ยนหน้าและควบคุมเพลงประกอบ
+    // =========================================================
+    const pages = document.querySelectorAll('.page');
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+    let isMusicPlaying = false;
+
+    function showPage(pageId) {
+      pages.forEach(p => {
+        if (pageId === 'page-4' && p.id === 'page-2') {
+          p.classList.add('active');
+        } else {
+          p.classList.remove('active');
+        }
+      });
+      document.getElementById(pageId).classList.add('active');
+    }
+
+    function startMusic() {
+      if (!bgMusic) return;
+      bgMusic.volume = 0.35;
+      bgMusic.play().then(() => {
+        isMusicPlaying = true;
+        musicToggle.textContent = '🔊 เพลง: เปิดอยู่';
+        musicToggle.style.display = 'block';
+      }).catch(() => {
+        console.log("รอไฟล์เพลงหรือการกดอนุญาตเสียง");
+      });
+    }
+
+    musicToggle.addEventListener('click', () => {
+      if (isMusicPlaying) {
+        bgMusic.pause();
+        musicToggle.textContent = '🔇 เพลง: ปิดอยู่';
+      } else {
+        bgMusic.play();
+        musicToggle.textContent = '🔊 เพลง: เปิดอยู่';
+      }
+      isMusicPlaying = !isMusicPlaying;
+    });
+
+    document.getElementById('btn-to-page-2').addEventListener('click', () => {
+      startMusic();
+      showPage('page-2');
+      initMicrophoneBlowDetection();
+    });
+
+    // ดึงการ์ดคำอวยพรออกจากซองจดหมายสีชมพูลายดอกไม้ในหน้าสุดท้าย + ปิดการ์ด
+    const envelopeStage = document.getElementById('envelope-stage');
+    const flowerSealBtn = document.getElementById('flower-seal-btn');
+    const floralEnvelopeTrigger = document.getElementById('floral-envelope-trigger');
+    const closeFinalCardTop = document.getElementById('close-final-card-top');
+    const closeFinalCardBtn = document.getElementById('close-final-card-btn');
+
+    function openCardFromEnvelope() {
+      if (envelopeStage) envelopeStage.classList.add('is-open');
+    }
+
+    function resetEnvelopeState() {
+      if (envelopeStage) envelopeStage.classList.remove('is-open');
+    }
+
+    function closeFinalCardAndGoCake() {
+  if (envelopeStage) envelopeStage.classList.remove('is-open');
+  const page4 = document.getElementById('page-4');
+  if (page4) page4.classList.remove('active');
+  showPage('page-2');
+}
+    if (flowerSealBtn) flowerSealBtn.addEventListener('click', openCardFromEnvelope);
+    if (floralEnvelopeTrigger) floralEnvelopeTrigger.addEventListener('click', openCardFromEnvelope);
+    if (closeFinalCardTop) closeFinalCardTop.addEventListener('click', closeFinalCardAndGoCake);
+    if (closeFinalCardBtn) closeFinalCardBtn.addEventListener('click', closeFinalCardAndGoCake);
+    // =========================================================
+    // 1.5 นับถอยหลังสู่เที่ยงคืน 7 ธันวาคม 2026 (ชั่วโมง : นาที : วินาที)
+    // =========================================================
+    (function initMidnightCountdown() {
+      const TARGET_TIME = new Date('2026-12-07T00:00:00+07:00').getTime();
+
+      const hrsEl = document.getElementById('cd-hrs');
+      const minsEl = document.getElementById('cd-mins');
+      const secsEl = document.getElementById('cd-secs');
+      const previewBtn = document.getElementById('cd-preview-unlock');
+      const giftBtn = document.getElementById('btn-to-page-2');
+
+      let isUnlocked = false;
+
+      function setGiftButtonLocked(locked) {
+        if (!giftBtn) return;
+        giftBtn.disabled = locked;
+        giftBtn.classList.toggle('gift-locked', locked);
+      }
+
+      function unlockGift() {
+        if (isUnlocked) return;
+        isUnlocked = true;
+        if (hrsEl) hrsEl.textContent = '00';
+        if (minsEl) minsEl.textContent = '00';
+        if (secsEl) secsEl.textContent = '00';
+        setGiftButtonLocked(false);
+      }
+
+      function tickCountdown() {
+        if (isUnlocked) return;
+
+        const diff = TARGET_TIME - Date.now();
+        if (diff <= 0) {
+          unlockGift();
+          return;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const hours = Math.floor(totalSeconds / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        if (hrsEl) hrsEl.textContent = String(hours).padStart(2, '0');
+        if (minsEl) minsEl.textContent = String(minutes).padStart(2, '0');
+        if (secsEl) secsEl.textContent = String(seconds).padStart(2, '0');
+
+        setGiftButtonLocked(true);
+      }
+
+      if (previewBtn) {
+        previewBtn.addEventListener('click', () => {
+          unlockGift();
+          previewBtn.style.display = 'none';
+        });
+      }
+
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+    })();
+
+    // =========================================================
+    // 2. ตั้งค่าฉาก 3D และโหลดไฟล์ cake.glb + ปักเทียนสีชมพูเล็กๆ
+    // =========================================================
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x1a0e13, 0.03);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 4.9, 12.2);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    container.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.minDistance = 4.0;
+    controls.maxDistance = 16;
+    controls.maxPolarAngle = Math.PI / 2 - 0.05;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+    const dirLight = new THREE.DirectionalLight(0xfff6f0, 1.0);
+    dirLight.position.set(5, 10, 6);
+    dirLight.castShadow = true;
+    scene.add(dirLight);
+
+    const fillLight = new THREE.DirectionalLight(0xffd6e0, 0.45);
+    fillLight.position.set(-5, 6, -5);
+    scene.add(fillLight);
+
+    const candleLight = new THREE.PointLight(0xff5e1a, 2.2, 12);
+    candleLight.position.set(0, 3.6, 0);
+    scene.add(candleLight);
+
+    const cakeGroup = new THREE.Group();
+    scene.add(cakeGroup);
+
+    const candleAssembly = new THREE.Group();
+    const pinkCandleMat = new THREE.MeshStandardMaterial({ color: 0xff8fab, roughness: 0.3 });
+    const pinkStripeMat = new THREE.MeshStandardMaterial({ color: 0xffe5ec, roughness: 0.3 });
+
+    const candleHeight = 0.65;
+    const candle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, candleHeight, 24), pinkCandleMat);
+    candle.position.y = candleHeight / 2;
+    candleAssembly.add(candle);
+
+    for (let yOff of [-0.14, 0.03, 0.2]) {
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.053, 0.053, 0.06, 24), pinkStripeMat);
+      band.position.y = candleHeight / 2 + yOff;
+      candleAssembly.add(band);
+    }
+
+    const wick = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.011, 0.011, 0.1, 8),
+      new THREE.MeshBasicMaterial({ color: 0x1a1a1a })
+    );
+    wick.position.y = candleHeight + 0.05;
+    candleAssembly.add(wick);
+
+    const flameBaseY = candleHeight + 0.19;
+    const flameGroup = new THREE.Group();
+    flameGroup.position.y = flameBaseY;
+
+    const outerFlameGeo = new THREE.SphereGeometry(0.09, 16, 16);
+    outerFlameGeo.scale(0.65, 1.65, 0.65);
+    const outerFlame = new THREE.Mesh(outerFlameGeo, new THREE.MeshBasicMaterial({ color: 0xff4500 }));
+    flameGroup.add(outerFlame);
+
+    const innerFlameGeo = new THREE.SphereGeometry(0.05, 16, 16);
+    innerFlameGeo.scale(0.6, 1.45, 0.6);
+    const innerFlame = new THREE.Mesh(innerFlameGeo, new THREE.MeshBasicMaterial({ color: 0xffa500 }));
+    innerFlame.position.y = -0.02;
+    flameGroup.add(innerFlame);
+
+    candleAssembly.add(flameGroup);
+
+    const smokeGeo = new THREE.SphereGeometry(0.06, 12, 12);
+    const smokeMat = new THREE.MeshBasicMaterial({ color: 0xd8d8d8, transparent: true, opacity: 0 });
+    const smoke = new THREE.Mesh(smokeGeo, smokeMat);
+    smoke.position.y = candleHeight + 0.12;
+    candleAssembly.add(smoke);
+
+    const CANDLE_OFFSET_X = 0;
+    const CANDLE_OFFSET_Y = -1.2;
+    const CANDLE_OFFSET_Z = 0;
+
+    const loader = new THREE.GLTFLoader();
+    loader.load(
+      'cake.glb',
+      function (gltf) {
+        const model = gltf.scene;
+
+        const box = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        box.getSize(size);
+        const maxDim = Math.max(size.x, size.y, size.z);
+        const targetSize = 6.4;
+        const scale = targetSize / maxDim;
+        model.scale.set(scale, scale, scale);
+
+        const scaledBox = new THREE.Box3().setFromObject(model);
+        const center = new THREE.Vector3();
+        scaledBox.getCenter(center);
+
+        model.position.x = -center.x;
+        model.position.z = -center.z;
+        model.position.y = -scaledBox.min.y;
+
+        model.traverse((child) => {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+          }
+        });
+
+        cakeGroup.add(model);
+
+        const finalBox = new THREE.Box3().setFromObject(model);
+        const cakeTopY = finalBox.max.y;
+        candleAssembly.position.set(
+          CANDLE_OFFSET_X,
+          cakeTopY + CANDLE_OFFSET_Y,
+          CANDLE_OFFSET_Z
+        );
+        cakeGroup.add(candleAssembly);
+
+        candleLight.position.set(
+          CANDLE_OFFSET_X,
+          cakeTopY + CANDLE_OFFSET_Y + flameBaseY + 0.2,
+          CANDLE_OFFSET_Z
+        );
+
+        document.getElementById('loading-text').textContent = 'ใช้เมาส์ลากหมุนดูเค้กได้รอบทิศเลยนะ';
+      },
+      undefined,
+      function (error) {
+        console.error('โหลดไฟล์ cake.glb ไม่สำเร็จ:', error);
+        document.getElementById('loading-text').textContent = 'ไม่พบไฟล์ cake.glb (เช็กชื่อไฟล์และเปิดผ่าน Live Server นะครับ)';
+      }
+    );
+
+    const particleGeo = new THREE.BufferGeometry();
+    const particlePos = new Float32Array(150 * 3);
+    for (let i = 0; i < 150 * 3; i++) {
+      particlePos[i] = (Math.random() - 0.5) * 18;
+    }
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePos, 3));
+    const particles = new THREE.Points(
+      particleGeo,
+      new THREE.PointsMaterial({ color: 0xffccd5, size: 0.07, transparent: true, opacity: 0.75 })
+    );
+    scene.add(particles);
+
+    // =========================================================
+    // 3. ระบบเป่าเทียนอัตโนมัติผ่านไมโครโฟน/หูฟัง + ป๊อปอัพการ์ดอวยพร -> หน้าสุดท้าย
+    // =========================================================
+    let isCandleLit = true;
+    let blowProgress = 0;
+    const BLOW_THRESHOLD = 105;
+    let smokeActive = false;
+    let micInitialized = false;
+    let audioContext, analyser, microphone;
+
+    const wishPopup = document.getElementById('wish-popup');
+    const quickExtinguishBtn = document.getElementById('quick-extinguish-btn');
+    const goFinalWishBtn = document.getElementById('go-final-wish-btn');
+
+    function extinguishCandle() {
+      if (!isCandleLit) return;
+      isCandleLit = false;
+      flameGroup.visible = false;
+      candleLight.intensity = 0.2;
+      smokeActive = true;
+      smokeMat.opacity = 0.6;
+      quickExtinguishBtn.style.display = 'none';
+
+      confetti({
+        particleCount: 150,
+        spread: 85,
+        origin: { y: 0.6 },
+        colors: ['#ff4500', '#ff8fa3', '#ffb3c1', '#ffd166']
+      });
+
+      setTimeout(() => {
+        wishPopup.classList.add('show');
+      }, 900);
+    }
+
+    async function initMicrophoneBlowDetection() {
+      if (micInitialized) return;
+      micInitialized = true;
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        analyser = audioContext.createAnalyser();
+        microphone = audioContext.createMediaStreamSource(stream);
+        microphone.connect(analyser);
+        analyser.fftSize = 256;
+        detectBlow();
+      } catch (err) {
+        console.log("ไมโครโฟนไม่ได้รับอนุญาตหรือไม่มีอุปกรณ์");
+      }
+    }
+
+    function detectBlow() {
+      if (!isCandleLit || !analyser) return;
+      const dataArray = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(dataArray);
+
+      let sum = 0;
+      for (let i = 0; i < 30; i++) sum += dataArray[i];
+      const average = sum / 30;
+
+      if (average > BLOW_THRESHOLD) {
+        blowProgress += 2;
+        flameGroup.scale.set(1, Math.max(0.2, 1 - blowProgress / 110), 1);
+      } else {
+        blowProgress = Math.max(0, blowProgress - 3.5);
+        flameGroup.scale.set(1, 1, 1);
+      }
+
+      if (blowProgress >= 100) {
+        extinguishCandle();
+      } else {
+        requestAnimationFrame(detectBlow);
+      }
+    }
+
+    quickExtinguishBtn.addEventListener('click', extinguishCandle);
+
+    goFinalWishBtn.addEventListener('click', () => {
+      wishPopup.classList.remove('show');
+     if (envelopeStage) envelopeStage.classList.remove('is-open');
+      setTimeout(() => {
+        showPage('page-4');
+      }, 350);
+    });
+
+    // =========================================================
+    // 4. Animation Loop
+    // =========================================================
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const elapsed = clock.getElapsedTime();
+
+      cakeGroup.rotation.y = Math.sin(elapsed * 0.35) * 0.45;
+
+      if (isCandleLit) {
+        flameGroup.rotation.z = Math.sin(elapsed * 14) * 0.08;
+        flameGroup.position.y = flameBaseY + Math.sin(elapsed * 16) * 0.012;
+        candleLight.intensity = 2.0 + Math.sin(elapsed * 22) * 0.25;
+      } else if (smokeActive) {
+        smoke.position.y += 0.012;
+        smoke.position.x = Math.sin(elapsed * 4) * 0.08;
+        smokeMat.opacity = Math.max(0, smokeMat.opacity - 0.004);
+        if (smokeMat.opacity <= 0) smokeActive = false;
+      }
+
+      particles.rotation.y = elapsed * 0.04;
+      controls.target.set(0, 3.1, 0);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    if (bgMusic) {
+      bgMusic.volume = 0.35;
+      const tryPlayMusic = () => {
+        bgMusic.play().then(() => {
+          isMusicPlaying = true;
+          musicToggle.textContent = '🔊 เพลง: เปิดอยู่';
+          musicToggle.style.display = 'block';
+        }).catch(() => {});
+      };
+      tryPlayMusic();
+      document.addEventListener('click', tryPlayMusic, { once: true });
+      document.addEventListener('touchstart', tryPlayMusic, { once: true });
+    }
+  </script>
+</body>
+</html>
