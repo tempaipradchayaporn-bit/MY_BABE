@@ -703,6 +703,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/meshoptimizer@0.19.0/meshopt_decoder.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <script>
@@ -932,8 +935,11 @@
     const CANDLE_OFFSET_Z = 0;
 
     const loader = new THREE.GLTFLoader();
-    loader.load(
-      'cake.glb',
+if (window.MeshoptDecoder) {
+  loader.setMeshoptDecoder(window.MeshoptDecoder);
+}
+loader.load(
+  'cake.glb',
       function (gltf) {
         const model = gltf.scene;
 
