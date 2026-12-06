@@ -613,10 +613,6 @@
               <small>วินาที</small>
             </div>
           </div>
-
-          <button type="button" id="cd-preview-unlock" class="cd-test-btn">
-            (โหมดทดสอบ: ปลดล็อกปุ่มชั่วคราว)
-          </button>
         </div>
 
         <button class="btn-primary btn-open-gift gift-locked" id="btn-to-page-2" disabled>เปิดของขวัญ</button>
@@ -789,7 +785,6 @@
       const hrsEl = document.getElementById('cd-hrs');
       const minsEl = document.getElementById('cd-mins');
       const secsEl = document.getElementById('cd-secs');
-      const previewBtn = document.getElementById('cd-preview-unlock');
       const giftBtn = document.getElementById('btn-to-page-2');
 
       let isUnlocked = false;
@@ -828,13 +823,6 @@
         if (secsEl) secsEl.textContent = String(seconds).padStart(2, '0');
 
         setGiftButtonLocked(true);
-      }
-
-      if (previewBtn) {
-        previewBtn.addEventListener('click', () => {
-          unlockGift();
-          previewBtn.style.display = 'none';
-        });
       }
 
       tickCountdown();
